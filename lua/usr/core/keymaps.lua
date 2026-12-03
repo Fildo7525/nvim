@@ -187,6 +187,7 @@ local function custom_nvimtree(position)
 		position = position or "left",				 -- OPTIONAL, this is the default value
 		toggle = true,
 		dir = root,				 -- root the tree here (the buffer-local cwd)
+		reveal = reveal_file and true or false,
 		reveal_file = reveal_file, -- path to file or folder to reveal
 	})
 end
