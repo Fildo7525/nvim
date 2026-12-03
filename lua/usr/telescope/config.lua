@@ -24,8 +24,23 @@ telescope.setup {
 				["<C-k>"] = actions.cycle_history_prev,
 				["<C-j>"] = actions.cycle_history_next,
 				["<M-p>"] = action_layout.toggle_preview,
-				["<C-o>"] = function(p_bufnr)
-					require("telescope.actions").send_selected_to_qflist(p_bufnr)
+
+				-- refine: filter current live_grep results with a fuzzy prompt
+				["<C-f>"] = actions.to_fuzzy_refine,
+
+				-- all results -> quickfix (open it)
+				["<C-q>"] = actions.send_to_qflist + actions.open_qflist,
+				-- only <Tab>-selected -> quickfix (open it)
+				["<M-q>"] = actions.send_selected_to_qflist + actions.open_qflist,
+
+				-- your original: send selection and open every file
+				["<C-o>"] = function(bufnr)
+					local picker = require("telescope.actions.state").get_current_picker(bufnr)
+					if #picker:get_multi_selection() > 0 then
+						actions.send_selected_to_qflist(bufnr)
+					else
+						actions.send_to_qflist(bufnr)
+					end
 					vim.cmd.cfdo("edit")
 				end,
 			},
