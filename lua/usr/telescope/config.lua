@@ -45,7 +45,7 @@ telescope.setup {
 				end,
 			},
 			n = {
-				["<M-p>"] = action_layout.toggle_preview,
+				["<C-p>"] = action_layout.toggle_preview,
 			}
 		},
 	},
