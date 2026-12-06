@@ -2,6 +2,22 @@ local telescope = require("telescope")
 local actions = require("telescope.actions")
 local action_layout = require "telescope.actions.layout"
 local icons = require("usr.core.icons")
+local make_entry = require("telescope.make_entry")
+
+local function vimgrep_entry_maker(opts)
+	local vimgrep = make_entry.gen_from_vimgrep(opts or {})
+	return function(item)
+		-- LSP items are tables {filename, lnum, col, text}; vimgrep expects a string
+		local line = string.format(
+			"%s:%d:%d:%s",
+			vim.fn.fnamemodify(item.filename, ":."), -- relative path
+			item.lnum,
+			item.col,
+			item.text or ""
+		)
+		return vimgrep(line)
+	end
+end
 
 telescope.setup {
 	defaults = {
@@ -48,6 +64,12 @@ telescope.setup {
 				["<C-p>"] = action_layout.toggle_preview,
 			}
 		},
+	},
+	pickers = {
+		lsp_reference = {
+			entry_maker = vimgrep_entry_maker(),
+			show_line = true,
+		}
 	},
 }
 
