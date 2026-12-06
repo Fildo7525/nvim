@@ -16,8 +16,19 @@ dap.configurations.cpp = {
 			local cwd = vim.fn['getcwd']()
 			local bin = vim.api.nvim_call_function('fnamemodify', {cwd, ":t"})
 
-			vim.notify(vim.fn.getcwd() .. '/build/' .. bin)
-			return vim.fn.getcwd() .. '/build/' .. bin
+			local opts = {
+				completion = "file_in_path",
+				prompt = "[DAP] Program: ",
+				default = vim.fn.getcwd() .. '/build/' .. bin,
+			}
+			local response = vim.fn.input(opts)
+
+			vim.notify("Response: \"" .. response .. "\"")
+			if response ~= "" then
+				return response
+			end
+
+			return dap.ABORT
 
 			--[[ return vim.fn.input('Path to executable: ', vim.fn.getcwd() .. '/build/', 'file') ]]
 		end,
