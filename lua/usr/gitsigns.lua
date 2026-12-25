@@ -86,8 +86,8 @@ gitsigns.setup {
 		map('n', 'grh', gitsigns.reset_hunk)
 		map('n', 'gsb', gitsigns.stage_buffer)
 		map('n', 'gsh', gitsigns.stage_hunk)
-		map('n', 'gtd', gitsigns.toggle_deleted)
-		map('n', 'guh', gitsigns.undo_stage_hunk)
+		map('n', 'gtd', gitsigns.preview_hunk_inline)
+		map('n', 'guh', gitsigns.stage_hunk)
 		map('v', 'grl', function() gitsigns.reset_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
 		map('v', 'gsh', function() gitsigns.stage_hunk {vim.fn.line('.'), vim.fn.line('v')} end)
 
