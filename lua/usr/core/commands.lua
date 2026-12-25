@@ -26,6 +26,15 @@ function M.file_under_cursor_exists()
 	end
 end
 
+function M.messages_in_file()
+  local buf = vim.api.nvim_create_buf(false, true)
+  local lines = vim.split(vim.fn.execute('messages'), '\n')
+  vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
+  vim.cmd('sbuffer ' .. buf)
+  vim.bo[buf].buftype = 'nofile'
+end
+
+vim.api.nvim_create_user_command('Messages', M.messages_in_file)
 vim.api.nvim_create_user_command("LspLog", M.open_lsp_log_file)
 vim.api.nvim_create_user_command("CursorFileExists", M.file_under_cursor_exists)
 
