@@ -107,8 +107,8 @@ keymap("n", "<C-l>", "<C-w>l", opts)
 keymap("n", "<leader>db", require('dropbar.api').pick, opts)
 
 -- NAVIGATE IN FILE --
-keymap('n', '.', function() require"illuminate".next_reference({wrap=true}) end, {noremap=true})
-keymap('n', ',', function() require"illuminate".next_reference({reverse=true, wrap=true}) end, {noremap=true})
+keymap('n', ',', function() require("usr.lsp.illuminate").jump(-1) end, {noremap=true})
+keymap('n', '.', function() require("usr.lsp.illuminate").jump(1) end, {noremap=true})
 
 -- MARKDOWN PREVIEW
 keymap("n", "mpn", ":MdKite start<CR>", opts)
