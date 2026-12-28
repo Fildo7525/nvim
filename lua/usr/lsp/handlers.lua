@@ -46,8 +46,8 @@ local function lsp_highlight_document(client)
 		return
  	end
 
-	local illuminate = require("illuminate")
-	illuminate.on_attach(client)
+	local illuminate = require("usr.lsp.illuminate")
+	illuminate.on_attach(client, vim.api.nvim_get_current_buf())
 
 	vim.api.nvim_create_augroup("lsp_document_highlight", { clear = true })
 	vim.api.nvim_clear_autocmds({ group = "lsp_document_highlight", buffer = 0 })
