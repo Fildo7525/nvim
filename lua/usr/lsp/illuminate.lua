@@ -3,7 +3,12 @@ local METHOD = "textDocument/documentHighlight"
 local M = {}
 local group = vim.api.nvim_create_augroup("references", { clear = true })
 local timer = assert(vim.uv.new_timer())
-local cache = {} -- bufnr -> { tick, refs, result, enc }
+--- @class cache
+--- @field tick integer (b:changetick) The total number of changes to the current buffer. It is incremented for each change.
+--- @field refs table @see to_refs local function.
+--- @field result table Clinet response result on textDocument/documentHighlight call.
+--- @field enc 'utf-16'|'utf-32'|'utf-8' Client offset encoding
+local cache = {}
 
 --- @brief Convert LSP ranges to sorted (row, byte column) positions.
 --- @param buf integer Buffer the ranges belong to.
@@ -94,6 +99,8 @@ function M.jump(direction)
 		 -- add to jumplist
 		vim.cmd("normal! m'")
 		vim.api.nvim_win_set_cursor(0, { target.row, target.col })
+
+		vim.api.nvim_echo({ { ("[%d/%d]"):format(i, #refs) } }, false, {})
 	end
 
 	if cached_index(buf) then
