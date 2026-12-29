@@ -3,7 +3,12 @@ local METHOD = "textDocument/documentHighlight"
 local M = {}
 local group = vim.api.nvim_create_augroup("references", { clear = true })
 local timer = assert(vim.uv.new_timer())
-local cache = {} -- bufnr -> { tick, refs, result, enc }
+--- @class cache
+--- @field tick integer (b:changetick) The total number of changes to the current buffer. It is incremented for each change.
+--- @field refs table @see to_refs local function.
+--- @field result table Clinet response result on textDocument/documentHighlight call.
+--- @field enc 'utf-16'|'utf-32'|'utf-8' Client offset encoding
+local cache = {}
 
 --- @brief Convert LSP ranges to sorted (row, byte column) positions.
 --- @param buf integer Buffer the ranges belong to.
@@ -80,7 +85,7 @@ end
 --- @brief Jump to another reference of the symbol under the cursor, wrapping around.
 --- A count prefix skips that many references.
 --- @param direction integer 1 for the next reference, -1 for the previous one.
-local function jump(direction)
+function M.jump(direction)
 	local buf = vim.api.nvim_get_current_buf()
 	local count = vim.v.count1
 
@@ -94,6 +99,8 @@ local function jump(direction)
 		 -- add to jumplist
 		vim.cmd("normal! m'")
 		vim.api.nvim_win_set_cursor(0, { target.row, target.col })
+
+		vim.api.nvim_echo({ { ("[%d/%d]"):format(i, #refs) } }, false, {})
 	end
 
 	if cached_index(buf) then
@@ -111,9 +118,6 @@ end
 --- @param bufnr integer Buffer the client is attached to.
 function M.on_attach(client, bufnr)
 	if not client:supports_method(METHOD, bufnr) then return end
-
-	vim.keymap.set("n", ",", function() jump(-1) end, { buffer = bufnr, desc = "Previous reference" })
-	vim.keymap.set("n", ".", function() jump(1) end, { buffer = bufnr, desc = "Next reference" })
 
 	vim.api.nvim_clear_autocmds({ group = group, buffer = bufnr })
 	vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {

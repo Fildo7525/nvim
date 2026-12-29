@@ -32,6 +32,7 @@ function M.messages_in_file()
   vim.api.nvim_buf_set_lines(buf, 0, -1, false, lines)
   vim.cmd('sbuffer ' .. buf)
   vim.bo[buf].buftype = 'nofile'
+  vim.bo[buf].filetype = 'log'
 end
 
 vim.api.nvim_create_user_command('Messages', M.messages_in_file)
