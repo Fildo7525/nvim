@@ -71,4 +71,17 @@ return {
 			}
 		},
 	},
+	cmdline = {
+		completion = {
+			list = {
+				selection = {
+					preselect = false,
+					auto_insert = true,
+				},
+			},
+		},
+		keymap = {
+			["<C-space>"] = { "show_and_insert", "fallback" },
+		},
+	},
 }
